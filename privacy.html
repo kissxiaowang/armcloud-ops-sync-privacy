@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解星云登录同步 Chrome 扩展如何处理登录凭证及相关访问日志。">
+  <title>售后平台 · 星云登录同步扩展隐私政策</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  color: #e8eef4;
+  background: #0b1017;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 25%, #15242a 0%, transparent 62%);
+}
+
+.login-card {
+  width: min(100%, 410px);
+  padding: clamp(24px, 7vw, 38px);
+  border: 1px solid #33414b;
+  border-radius: 16px;
+  background: #151a20;
+  box-shadow: 0 24px 72px rgba(0,0,0,.36);
+}
+
+.brand-mark { display: block; border-radius: 10px; }
+h1 { margin: 20px 0 4px; font-size: clamp(24px, 6vw, 30px); }
+p { margin: 0; font-size: 14px; color: #a8b7c5; }
+
+.login-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
+  padding: 11px 15px;
+  color: #081815;
+  background: #56d6c1;
+  border-radius: 8px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.login-action:hover { background: #83e6d3; }
+.login-action:focus-visible { outline: 2px solid #8be9d8; outline-offset: 4px; }
+
+.login-error {
+  margin-top: 16px;
+  padding: 8px 11px;
+  border: 1px solid #754550;
+  border-radius: 6px;
+  color: #ffb5bd;
+  background: #32232a;
+  font-size: 13px;
+}
+
+.public-site { place-items: start center; padding-block: clamp(24px, 7vw, 72px); }
+.public-card { width: min(100%, 720px); }
+.public-card h1 { margin: 16px 0 10px; }
+.public-card h2 { margin: 24px 0 8px; font-size: 18px; }
+.public-card p + p { margin-top: 10px; }
+.public-card p, .public-card li { line-height: 1.7; }
+.public-card ol { margin: 12px 0 0; padding-inline-start: 24px; }
+.public-card li + li { margin-top: 4px; }
+.public-card code { overflow-wrap: anywhere; }
+.public-card a:not(.login-action) { color: #83e6d3; text-underline-offset: 3px; }
+.public-card a:focus-visible { outline: 2px solid #8be9d8; outline-offset: 4px; }
+.public-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
+.public-actions .login-action { margin: 0; }
+  </style>
+</head>
+<body class="public-site">
+  <main class="login-card public-card" aria-labelledby="privacy-title">
+    <a href="https://as.xiaosuantech.com/">售后工具平台</a>
+    <h1 id="privacy-title">星云登录同步扩展隐私政策</h1>
+    <p class="public-intro">本政策适用于「售后平台 · 星云登录同步」Chrome 扩展，由售后工具平台维护团队提供。</p>
+
+    <section aria-labelledby="data-title">
+      <h2 id="data-title">处理的信息</h2>
+      <p>你发起同步后，扩展会读取星云平台 <code>ops-hk.armcloud.net</code> 上登录 Cookie <code>arm-cloud-token-key</code> 中的 JWT，并经 HTTPS 向 <code>as.xiaosuantech.com</code> 发送该凭证和一次性同步请求标识。售后平台使用你的既有登录会话确认请求归属，并将凭证绑定到你选定的个人环境。</p>
+      <p>服务器访问日志记录请求时间、接口路径、响应状态及访问源 IP 地址。该地址可能是代理地址。</p>
+    </section>
+
+    <section aria-labelledby="use-title">
+      <h2 id="use-title">用途和接收方</h2>
+      <p>售后平台使用 JWT 向星云平台验证会话、保存环境凭证，并为你在该环境中主动发起的星云管理操作提供认证。星云平台接收用于这些验证与认证请求的凭证。服务器访问日志用于运维和故障排查。</p>
+      <p>通过 Chrome API 获得的信息按上述用途处理，并遵守 Chrome 应用商店用户数据政策及其有限用途要求。</p>
+    </section>
+
+    <section aria-labelledby="retention-title">
+      <h2 id="retention-title">保存和移除</h2>
+      <p>验证通过的 JWT 保存于你选定的个人环境。你可以重新同步以覆盖已保存的凭证，或者在「基本配置 → 环境配置 → ops-hk 星云平台」清空管理 JWT 并保存。删除对应的个人环境也会从当前环境配置中移除该凭证。</p>
+      <p>停用或卸载扩展会停止后续浏览器同步。卸载后，仍可在售后平台移除已保存的凭证。服务器访问日志按平台的日志轮转配置保留。</p>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title">隐私联系</h2>
+      <p>如需询问数据处理方式，或提出访问、更正、删除请求，请登录<a href="https://as.xiaosuantech.com/workbench">售后工作台</a>，通过「基本配置 → 反馈建议」联系平台维护团队。</p>
+    </section>
+  </main>
+</body>
+</html>
